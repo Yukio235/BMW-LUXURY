@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMW Luxury</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+background:#050505;
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:#000;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 60px;
+border-bottom:2px solid red;
+z-index:1000;
+}
+
+nav h1{
+color:red;
+letter-spacing:3px;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+nav a:hover{
+color:red;
+}
+
+/* PAGINAS */
+
+.page{
+display:none;
+padding:120px 8%;
+min-height:100vh;
+animation:fade 0.6s;
+}
+
+.active{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+/* HERO */
+
+.hero{
+height:80vh;
+background:url("https://images.unsplash.com/photo-1617814065893-00757125a3c6") center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.hero h2{
+font-size:65px;
+background:rgba(0,0,0,0.65);
+padding:30px 50px;
+border-radius:10px;
+border:1px solid red;
+box-shadow:0 0 30px red;
+}
+
+/* GRID PRODUCTOS */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:40px;
+}
+
+/* CARD PREMIUM */
+
+.card{
+background:linear-gradient(145deg,#0b0b0b,#161616);
+border-radius:20px;
+overflow:hidden;
+border:1px solid rgba(255,0,0,0.5);
+box-shadow:0 15px 40px rgba(0,0,0,0.9);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-12px) scale(1.05);
+box-shadow:0 0 35px red;
+}
+
+/* MARCO IMAGEN */
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-bottom:3px solid red;
+transition:0.5s;
+}
+
+.card:hover img{
+transform:scale(1.1);
+}
+
+/* TEXTO */
+
+.card h3{
+padding:18px;
+color:#ff2a2a;
+}
+
+.card p{
+padding:0 18px 10px;
+color:#ccc;
+}
+
+/* BOTON COMPRAR */
+
+.buy{
+margin:15px;
+padding:12px;
+width:calc(100% - 30px);
+border:none;
+background:red;
+color:white;
+font-weight:bold;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.buy:hover{
+background:black;
+border:1px solid red;
+transform:scale(1.05);
+}
+
+/* FORM */
+
+.form{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:20px;
+}
+
+input,textarea,select{
+width:320px;
+padding:14px;
+background:#111;
+border:1px solid red;
+border-radius:8px;
+color:white;
+}
+
+button{
+padding:14px 30px;
+background:red;
+border:none;
+border-radius:8px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:black;
+border:1px solid red;
+transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<h1>BMW LUXURY</h1>
+
+<ul>
+<li><a onclick="showPage('inicio')">INICIO</a></li>
+<li><a onclick="showPage('productos')">PRODUCTOS</a></li>
+<li><a onclick="showPage('contacto')">CONTACTO</a></li>
+</ul>
+
+</nav>
+
+<!-- INICIO -->
+
+<div id="inicio" class="page active">
+
+<div class="hero">
+<h2>BMW LUXURY EXPERIENCE</h2>
+</div>
+
+</div>
+
+<!-- PRODUCTOS -->
+
+<div id="productos" class="page">
+
+<h2 style="text-align:center;margin-bottom:50px;font-size:40px;">MODELOS BMW</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1556189250-72ba954cfc2b">
+<h3>BMW M4</h3>
+<p>POTENCIA EXTREMA Y DISEÑO DEPORTIVO.</p>
+<button class="buy" onclick="buyCar('BMW M4')">COMPRAR</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2">
+<h3>BMW i8</h3>
+<p>SUPERDEPORTIVO HIBRIDO FUTURISTA.</p>
+<button class="buy" onclick="buyCar('BMW i8')">COMPRAR</button>
+</div>
+
+<div class="card">
+<img src="https://i.pinimg.com/736x/7c/69/c0/7c69c0819a51b3017c5be107eb15dba4.jpg">
+<h3>BMW X6</h3>
+<p>SUV DE LUJO CON POTENCIA DEPORTIVA.</p>
+<button class="buy" onclick="buyCar('BMW X6')">COMPRAR</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
+<h3>BMW SERIE 7</h3>
+<p>ELEGANCIA Y TECNOLOGIA PREMIUM.</p>
+<button class="buy" onclick="buyCar('BMW Serie 7')">COMPRAR</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- COMPRAR -->
+
+<div id="comprar" class="page">
+
+<h2 style="text-align:center;margin-bottom:40px;">FINALIZAR COMPRA</h2>
+
+<div class="form">
+
+<input id="carSelected" disabled>
+
+<input type="text" placeholder="Nombre completo">
+
+<input type="email" placeholder="Correo">
+
+<input type="tel" placeholder="Teléfono">
+
+<select>
+<option>METODO DE PAGO</option>
+<option>TARJETA</option>
+<option>TRANSFERENCIA</option>
+<option>FINANCIAMIENTO</option>
+</select>
+
+<button>COMPRAR AHORA</button>
+
+</div>
+
+</div>
+
+<!-- CONTACTO -->
+
+<div id="contacto" class="page">
+
+<h2 style="text-align:center;margin-bottom:40px;">CONTACTO</h2>
+
+<div class="form">
+
+<input type="text" placeholder="Nombre">
+
+<input type="email" placeholder="Correo">
+
+<textarea rows="5" placeholder="Mensaje"></textarea>
+
+<button>ENVIAR</button>
+
+</div>
+
+</div>
+
+<script>
+
+function showPage(pageId){
+
+let pages=document.querySelectorAll(".page");
+pages.forEach(p=>p.classList.remove("active"));
+
+document.getElementById(pageId).classList.add("active");
+
+}
+
+function buyCar(car){
+
+document.getElementById("carSelected").value="Vehículo seleccionado: "+car;
+
+showPage("comprar");
+
+}
+
+</script>
+
+</body>
+</html>
